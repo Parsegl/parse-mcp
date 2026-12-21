@@ -1,13 +1,18 @@
 {
   "name": "parse-agent",
-  "version": "0.2.1",
-  "description": "Research how ChatGPT Search and Google AI Mode recommend brands, compare competitors, and find the pages behind their answers.",
+  "version": "0.5.0",
+  "description": "See how often AI recommends your brand, compare competitors on the same questions, and find the pages AI cites.",
   "author": {
     "name": "Parse",
     "url": "https://parse.gl"
   },
-  "homepage": "https://agent.parse.gl",
+  "homepage": "https://parse.gl/mcp",
+  "repository": "https://github.com/Parsegl/parse-mcp",
   "license": "MIT",
-  "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://parse.gl/privacy"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://parse.gl/mcp",
+  "supportUrl": "https://parse.gl/contact",
+  "privacyPolicyUrl": "https://parse.gl/privacy",
+  "termsOfServiceUrl": "https://parse.gl/terms",
+  "keywords": ["AI visibility", "brand research", "citations", "competitive analysis"]
 }
