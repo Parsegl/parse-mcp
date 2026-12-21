@@ -3,7 +3,7 @@
   "mcpServers": {
     "parse": {
       "type": "streamable-http",
-      "url": "https://mcp.parse.gl/mcp"
+      "url": "https://agent.parse.gl/mcp"
     }
   }
 }

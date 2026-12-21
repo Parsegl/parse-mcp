@@ -1,34 +1,66 @@
 # Parse MCP
 
-[Parse](https://parse.gl) lets your assistant look up how AI sees a brand, compare competitors, and explore buyer topics and cited sources. Public lookups are free and require no account. Responses include measurement dates and coverage; an unmeasured or unindexed brand is not evidence of zero visibility.
+[Parse](https://parse.gl) lets your AI assistant measure how AI search engines talk about a brand, compare competitors, inspect buyer topics, and pull cited source pages. Public lookups are **free and keyless** (no account and no API key required). Responses include measurement dates, confidence ranges, and explicit coverage states; an unmeasured or unindexed brand is never reported as zero visibility.
 
-## Connect
+## Quickest check (zero install, no key)
 
-The hosted Streamable HTTP endpoint is `https://mcp.parse.gl/mcp`.
+Pull a compact Markdown (or JSON) AI-visibility receipt for any domain:
 
-- **Cursor and other Agent Plugins clients:** install this repository as a plugin. The root `plugin.json` and `mcp.json` use the Agent Plugins standard.
-- **Gemini CLI:** run `gemini extensions install https://github.com/Parsegl/parse-mcp`.
-- **Claude:** add the endpoint as a custom connector for public lookups. Authenticated Claude workspace access is not yet verified; the October 26, 2026 CIMD sign-in check returned `invalid_client`.
-- **Other remote MCP clients:** add the endpoint using the client's Streamable HTTP configuration.
+```bash
+curl -s https://agent.parse.gl/check/stripe.com
+```
+
+Or run the CLI / AI-readability auditor:
+
+```bash
+npx -y @parse-gl/cli check stripe.com
+npx -y github:Parsegl/parse-audit stripe.com
+```
+
+## Connect MCP (keyless public reads)
+
+The canonical hosted Streamable HTTP endpoint is **`https://agent.parse.gl/mcp`**:
+
+- **Claude Code:**
+  ```bash
+  claude mcp add --transport http parse https://agent.parse.gl/mcp
+  ```
+- **Codex CLI:**
+  ```bash
+  codex mcp add parse --url https://agent.parse.gl/mcp
+  ```
+- **Cursor and Agent Plugins clients:** install this repository as a plugin (`plugin.json` and `mcp.json` follow the Agent Plugins standard).
+- **Gemini CLI:**
+  ```bash
+  gemini extensions install https://github.com/Parsegl/parse-mcp
+  ```
+- **Claude.ai, ChatGPT, and other remote MCP clients:** add `https://agent.parse.gl/mcp` as a remote Streamable HTTP connector.
 - **Clients requiring stdio:** run `npx -y -p @parse-gl/mcp parse-mcp` to bridge to the hosted service.
 
-These installation paths do not imply marketplace approval. [Setup and current tool reference](https://parse.gl/mcp).
+Full setup, rate limits, and machine-readable reference: [parse.gl/mcp](https://parse.gl/mcp) · [parse.gl/mcp.md](https://parse.gl/mcp.md) · [parse.gl/auth.md](https://parse.gl/auth.md).
 
 ## Try it
 
-- “How does AI see stripe.com? Include sources and measurement dates.”
+- “How does AI see stripe.com? Include cited sources and measurement dates.”
 - “Compare Stripe and Adyen using matching markets and date windows.”
-- “Find buyer topics related to payment APIs.”
+- “Find third-party pages citing competitors in Stripe's market that omit Stripe.”
 
-Start with `parse_check_brand` for a named brand or domain, or `parse_search` to discover brands, topics and markets. Follow returned identifiers into `parse_get_brand`, `parse_get_topic` and `parse_get_question`. `search` and `fetch` are compatibility aliases.
+Keyless public tools:
+
+- `check_brand` (`{"subject":"stripe.com"}`) — standing, 95% confidence ranges, rivals, and live site-readability checks for unseen/thin domains
+- `resolve_ids` — resolve brand, market, and topic identifiers
+- `query_metrics` — compare mention and recommendation rates across matching date windows
+- `search_answers` — sample cited AI answers for buyer topics
+- `search_cited_pages` — find third-party editorial and community pages driving AI answers
+- `read_item` — inspect individual answers, cited pages, and sources
 
 ## Workspace access
 
-The same endpoint also advertises workspace tools. These require Parse sign-in and selected-workspace membership, with plan-based access. Writes require write consent and workspace administrator opt-in. The service can save drafts and record confirmed task changes; it does not send email. Billing, membership and connection permissions stay in Parse. OAuth compatibility must be verified separately for each client; public lookup support does not establish authenticated support.
+The same endpoint exposes workspace tools (`get_brief`, `list_work`, `log_work`, `track_brand`, `run_questions`, and more) once authenticated via OAuth or a `parse_mcp_*` workspace API key. Writes require write consent and workspace administrator opt-in. Billing, membership, and connection permissions stay in Parse.
 
 ## Repository contents
 
-The root manifests connect clients to the hosted service without running this repository's server code. `mcp-worker/`, `npm/` and `mcp-bundle/` contain earlier worker, shim and desktop-bundle sources; they are not a complete snapshot of the currently deployed service. The published stdio package is `@parse-gl/mcp`, not the name of the historical `npm/` source package.
+The root manifests (`plugin.json`, `mcp.json`, `gemini-extension.json`) connect clients directly to the hosted service at `https://agent.parse.gl/mcp` without running this repository's historical server code. `mcp-worker/`, `npm/`, and `mcp-bundle/` contain earlier worker, shim, and desktop-bundle sources kept for reference; the published stdio package is `@parse-gl/mcp`.
 
 ## Privacy and support
 
