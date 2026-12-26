@@ -1,5 +1,7 @@
 # Parse MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-parsegl-parse-mcp-a8fd7098/badge.svg)](https://www.tensorblock.co/mcp/servers/github-parsegl-parse-mcp-a8fd7098)
+
 [Parse](https://parse.gl) lets your AI assistant measure how AI search engines talk about a brand, compare competitors, inspect buyer topics, and pull cited source pages. Public lookups are **free and keyless** (no account and no API key required). Responses include measurement dates, confidence ranges, and explicit coverage states; an unmeasured or unindexed brand is never reported as zero visibility.
 
 ## Quickest check (zero install, no key)
