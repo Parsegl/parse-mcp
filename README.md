@@ -56,7 +56,7 @@ Keyless public tools:
 
 ## Workspace access
 
-The same endpoint exposes workspace tools (`get_brief`, `list_work`, `log_work`, `track_brand`, `run_questions`, and more) once authenticated via OAuth or a `parse_mcp_*` workspace API key. Writes require write consent and workspace administrator opt-in. Billing, membership, and connection permissions stay in Parse.
+The same endpoint exposes workspace tools (`get_brief`, `list_work`, `log_work`, `track`, `ask_ai_engines`, and more) once authenticated via OAuth or a `parse_mcp_*` workspace API key. Writes require write consent and workspace administrator opt-in. Billing, membership, and connection permissions stay in Parse.
 
 ## Repository contents
 
