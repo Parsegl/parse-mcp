@@ -19,4 +19,4 @@ Call `check_brand` with `{"subject":"stripe.com"}`. A successful lookup returns 
 
 ## Auth and workspace tools
 
-Public reads require no key. Workspace tools (`get_brief`, `list_work`, `log_work`, `track_brand`, `run_questions`, etc.) require OAuth sign-in or a workspace API key (`parse_mcp_*`). See [Parse's MCP docs](https://parse.gl/mcp.md) and [auth reference](https://parse.gl/auth.md).
+Public reads require no key. Workspace tools (`get_brief`, `list_work`, `log_work`, `track`, `ask_ai_engines`, etc.) require OAuth sign-in or a workspace API key (`parse_mcp_*`). See [Parse's MCP docs](https://parse.gl/mcp.md) and [auth reference](https://parse.gl/auth.md).
